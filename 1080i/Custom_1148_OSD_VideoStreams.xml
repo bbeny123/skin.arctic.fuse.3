@@ -29,7 +29,7 @@
                         <param name="id">6007</param>
                     </include>
                     <include content="OSD_Stream_List_OnRight">
-                        <param name="id">6005</param>
+                        <param name="id">$VAR[P3I_OSD_List_AfterVideo]</param>
                     </include>
                     <content>
                         <!-- Opens the playback speed ruler -->

@@ -28,7 +28,7 @@
                         <param name="buttonid">6005</param>
                         <onback>6005</onback>
                         <include content="OSD_Stream_List_OnLeft">
-                            <param name="id">6008</param>
+                            <param name="id">$VAR[P3I_OSD_List_BeforeInfo]</param>
                         </include>
                         <include content="OSD_Stream_List_OnRight">
                             <param name="id">6006</param>
