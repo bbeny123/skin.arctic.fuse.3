@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window type="dialog" id="1159">
+    <defaultcontrol always="true">6009</defaultcontrol>
+    <include>OSD_CustomDialog_FocusHandover</include>
+    <include content="OSD_Stream_List_OnLoad">
+        <param name="id">6209</param>
+    </include>
+    <controls>
+        <include content="OSD_CloseOnMouseOver">
+            <param name="right">920</param>
+        </include>
+
+        <control type="group">
+            <include>OSD_HideControls</include>
+            <left>view_pad</left>
+            <right>view_pad</right>
+
+            <control type="group">
+                <visible>!Window.IsActive(DialogPlayerProcessInfo.xml)</visible>
+                <include content="OSD_Stream_List">
+                    <param name="label">VS10</param>
+                    <param name="id">6209</param>
+                    <param name="buttonid">6009</param>
+                    <onback>6009</onback>
+                    <include content="OSD_Stream_List_OnLeft">
+                        <param name="id">6008</param>
+                    </include>
+                    <include content="OSD_Stream_List_OnRight">
+                        <param name="id">6005</param>
+                    </include>
+                    <content>
+                        <item>
+                            <label2>Dolby Vision</label2>
+                            <property name="detail">$INFO[Player.Process(video.source.hdr.type),, → ]Dolby Vision</property>
+                            <icon>$VAR[P3I_VS10_DolbyVision_Icon]</icon>
+                            <onclick>Action(vs10.dv)</onclick>
+                            <visible>!Integer.IsEqual(Player.Process(video.source.hdr.type.raw),3)</visible>
+                        </item>
+                        <item>
+                            <label2>HDR10</label2>
+                            <property name="detail">$INFO[Player.Process(video.source.hdr.type),, → ]HDR10</property>
+                            <icon>$VAR[P3I_VS10_HDR10_Icon]</icon>
+                            <onclick>Action(vs10.hdr10)</onclick>
+                        </item>
+                        <item>
+                            <label2>SDR</label2>
+                            <property name="detail">$INFO[Player.Process(video.source.hdr.type),, → ]SDR</property>
+                            <icon>$VAR[P3I_VS10_SDR_Icon]</icon>
+                            <onclick>Action(vs10.sdr)</onclick>
+                        </item>
+                        <item>
+                            <label2>Original</label2>
+                            <property name="detail">$INFO[Player.Process(video.source.hdr.type)]</property>
+                            <icon>$VAR[P3I_VS10_Original_Icon]</icon>
+                            <onclick>Action(vs10.original)</onclick>
+                        </item>
+                    </content>
+                </include>
+            </control>
+
+            <control type="group">
+                <include content="OSD_CustomDialog_GroupList">
+                    <param name="onclick">ActivateWindow(playerprocessinfo)</param>
+                    <param name="onup">SetFocus(6209,$INFO[Container(6209).NumItems],absolute)</param>
+                    <param name="icon">special://skin/p3i/icons/ppi.png</param>
+                    <param name="button_9">true</param>
+                </include>
+            </control>
+        </control>
+    </controls>
+</window>
