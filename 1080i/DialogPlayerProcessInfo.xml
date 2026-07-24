@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
+    <include condition="!Skin.HasSetting(p3i.ppi.disabled)">P3I_PPI_On_Load</include>
     <defaultcontrol always="true">5</defaultcontrol>
-    <onload>CancelAlarm(osd_timeout,true)</onload>
     <controls>
+        <include condition="!Skin.HasSetting(p3i.ppi.disabled)">P3I_PPI</include>
+
         <control type="group">
+            <visible>Skin.HasSetting(p3i.ppi.disabled)</visible>
             <left>view_pad</left>
             <right>view_pad</right>
             <include>DialogProcessInfo_Categories</include>
