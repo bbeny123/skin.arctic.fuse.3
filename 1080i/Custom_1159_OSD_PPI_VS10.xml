@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window type="dialog" id="1159">
+    <defaultcontrol always="true">6009</defaultcontrol>
+    <include>OSD_CustomDialog_FocusHandover</include>
+    <controls>
+        <include content="OSD_CloseOnMouseOver">
+            <param name="right">920</param>
+        </include>
+
+        <control type="group">
+            <include>OSD_HideControls</include>
+            <left>view_pad</left>
+            <right>view_pad</right>
+
+            <visible>!Window.IsActive(DialogPlayerProcessInfo.xml)</visible>
+
+            <control type="group">
+                <include content="OSD_Stream_Cards">
+                    <param name="label">VS10</param>
+                    <param name="id">6209</param>
+                    <param name="buttonid">6009</param>
+                    <content>
+                        <item>
+                            <label2>Dolby Vision</label2>
+                            <property name="detaillabel">$ADDON[skin.arctic.fuse.3 32954]</property>
+                            <property name="detail">$INFO[Player.Process(video.source.hdr.type)]</property>
+                            <icon>$VAR[P3I_VS10_DolbyVision_Icon]</icon>
+                            <onclick>Action(vs10.dv)</onclick>
+                            <visible>!Integer.IsEqual(Player.Process(video.source.hdr.type.raw),3)</visible>
+                        </item>
+                        <item>
+                            <label2>HDR10</label2>
+                            <property name="detaillabel">$ADDON[skin.arctic.fuse.3 32954]</property>
+                            <property name="detail">$INFO[Player.Process(video.source.hdr.type)]</property>
+                            <icon>$VAR[P3I_VS10_HDR10_Icon]</icon>
+                            <onclick>Action(vs10.hdr10)</onclick>
+                        </item>
+                        <item>
+                            <label2>SDR</label2>
+                            <property name="detaillabel">$ADDON[skin.arctic.fuse.3 32954]</property>
+                            <property name="detail">$INFO[Player.Process(video.source.hdr.type)]</property>
+                            <icon>$VAR[P3I_VS10_SDR_Icon]</icon>
+                            <onclick>Action(vs10.sdr)</onclick>
+                        </item>
+                        <item>
+                            <label2>Original</label2>
+                            <property name="detaillabel">$ADDON[skin.arctic.fuse.3 32954]</property>
+                            <property name="detail">$INFO[Player.Process(video.source.hdr.type)]</property>
+                            <icon>$VAR[P3I_VS10_Original_Icon]</icon>
+                            <onclick>Action(vs10.original)</onclick>
+                        </item>
+                    </content>
+                </include>
+            </control>
+
+            <control type="group">
+                <visible>!$EXP[Exp_OSD_SliderVisible]</visible>
+                <include content="OSD_CustomDialog_GroupList">
+                    <param name="onclick">ActivateWindow(playerprocessinfo)</param>
+                    <param name="onup">SetFocus(6209,$INFO[Container(6209).NumItems],absolute)</param>
+                    <param name="icon">special://skin/p3i/icons/ppi.png</param>
+                    <param name="button_9">true</param>
+                </include>
+            </control>
+        </control>
+    </controls>
+</window>
