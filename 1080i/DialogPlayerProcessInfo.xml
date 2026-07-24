@@ -1,10 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
     <defaultcontrol always="true">15</defaultcontrol>
-    <onload>CancelAlarm(osd_timeout,true)</onload>
-    <include>Animation_OSD_Dialog_WindowChange</include>
+    <onload condition="Skin.HasSetting(p3i.ppi.disabled)">CancelAlarm(osd_timeout,true)</onload>
+    <include condition="Skin.HasSetting(p3i.ppi.disabled)">Animation_OSD_Dialog_WindowChange</include>
+    <include condition="!Skin.HasSetting(p3i.ppi.disabled)">P3I_PPI_On_Load</include>
     <controls>
+        <include condition="!Skin.HasSetting(p3i.ppi.disabled)">P3I_PPI</include>
+
         <control type="group">
+            <visible>Skin.HasSetting(p3i.ppi.disabled)</visible>
             <visible>!Window.IsActive(1141)</visible>
             <include>Animation_OSD_Dialog_VisibleChange</include>
             <include>Process_View</include>
