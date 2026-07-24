@@ -63,7 +63,7 @@
                 <param name="item">$PARAM[item]</param>
                 <param name="font">$PARAM[font]</param>
                 <param name="label">[UPPERCASE]$INFO[$PARAM[source].AudioCodec][/UPPERCASE]</param>
-                <param name="pill">Info_Line_Pill_Text</param>
+                <param name="pill">P3I_Info_Line_Audio_Codec</param>
                 <param name="flag">flags/$VAR[Color_Directory]/$INFO[$PARAM[source].AudioCodec,audio/,.png]</param>
             </include>
             <include content="InfoLine_Stars">
